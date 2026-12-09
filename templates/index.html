@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI vs Real Image Detector</title>
+    <title>AI vs Real Image Detector — Secure Verification</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
         body {
             background-color: #0f172a;
             color: #f8fafc;
@@ -18,57 +21,159 @@
         }
         .card {
             background-color: #1e293b;
-            padding: 32px;
+            padding: 36px 32px;
             border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-            max-width: 480px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            max-width: 500px;
             width: 100%;
             text-align: center;
         }
-        h1 { font-size: 1.5rem; margin-bottom: 8px; }
-        p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
+        .security-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 1.55rem;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            margin: 0 0 24px 0;
+        }
         .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 140px;
+            background-color: rgba(15, 23, 42, 0.45);
             border: 2px dashed #475569;
             border-radius: 12px;
-            padding: 24px;
-            cursor: pointer;
-            transition: border-color 0.2s;
+            padding: 24px 16px;
             margin-bottom: 20px;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
         }
-        .upload-box:hover { border-color: #38bdf8; }
-        input[type="file"] { display: none; }
-        #preview {
-            max-width: 100%;
-            max-height: 260px;
-            border-radius: 8px;
-            margin-top: 12px;
+        .upload-box:hover {
+            border-color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.06);
+        }
+        #uploadText {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        input[type="file"] {
             display: none;
         }
-        button {
+        #preview {
+            max-width: 100%;
+            max-height: 240px;
+            border-radius: 8px;
+            display: none;
+            object-fit: contain;
+        }
+        button.primary-btn {
             background-color: #2563eb;
-            color: white;
+            color: #ffffff;
             border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
+            padding: 13px 24px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+        button.primary-btn:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+        button.primary-btn:disabled {
+            background-color: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            display: none;
+        }
+        .result-fake {
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+        .result-real {
+            background-color: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            color: #86efac;
+        }
+        .security-panel {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: left;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .security-panel-title {
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+        .sec-row {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .sec-label {
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .hash-box {
+            display: block;
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 6px 8px;
+            margin-top: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: #e2e8f0;
+            word-break: break-all;
+        }
+        .copy-btn {
+            margin-top: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 12px;
+            font-size: 0.82rem;
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
             width: 100%;
             transition: background-color 0.2s;
         }
-        button:hover { background-color: #1d4ed8; }
-        button:disabled { background-color: #475569; cursor: not-allowed; }
-        .result-box {
-            margin-top: 24px;
-            padding: 16px;
-            border-radius: 10px;
-            display: none;
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.18);
         }
-        .result-fake { background-color: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
-        .result-real { background-color: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
         .loader {
             display: none;
-            margin: 16px auto 0;
+            margin: 18px auto 0;
             border: 4px solid #334155;
             border-top: 4px solid #38bdf8;
             border-radius: 50%;
@@ -76,31 +181,71 @@
             height: 32px;
             animation: spin 0.8s linear infinite;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
 
 <div class="card">
+    <div class="security-pill" id="protocolBadge">🔒 Zero-Retention • Memeriksa Protokol...</div>
     <h1>AI vs Real Image Detector</h1>
-    <p class="subtitle">Unggah gambar untuk mendeteksi apakah gambar asli atau buatan AI</p>
+    <p class="subtitle">Unggah gambar untuk mendeteksi keaslian citra serta menerbitkan bukti integritas kriptografi</p>
 
     <label class="upload-box" for="imageInput">
-        <span id="uploadText">Klik di sini untuk memilih gambar (JPG / PNG)</span>
-        <input type="file" id="imageInput" accept="image/*" onchange="previewImage()">
+        <span id="uploadText">Klik di sini untuk memilih gambar (JPG / PNG / WEBP)</span>
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" onchange="previewImage()">
         <img id="preview" alt="Preview Gambar">
     </label>
 
-    <button id="submitBtn" onclick="submitImage()" disabled>Deteksi AI atau Real</button>
+    <button class="primary-btn" id="submitBtn" onclick="submitImage()" disabled>Deteksi AI atau Real</button>
     <div class="loader" id="loader"></div>
 
     <div class="result-box" id="resultBox">
         <h3 id="predictionText" style="margin: 0 0 6px 0;"></h3>
         <span id="confidenceText" style="font-size: 0.95rem;"></span>
+
+        <div class="security-panel" id="securityPanel">
+            <div class="security-panel-title">🛡️ Metadata Keamanan & Integritas Data</div>
+            <div class="sec-row"><span class="sec-label">Privasi:</span> <span id="privacyText">-</span></div>
+            <div class="sec-row"><span class="sec-label">Transmisi:</span> <span id="transportText">-</span></div>
+
+            <div id="integrityContainer" style="display: none; margin-top: 8px;">
+                <div class="sec-row">
+                    <span class="sec-label">SHA-256 Checksum:</span>
+                    <code class="hash-box" id="sha256Text"></code>
+                </div>
+                <div class="sec-row">
+                    <span class="sec-label">HMAC-SHA256 Signature:</span>
+                    <code class="hash-box" id="signatureText"></code>
+                </div>
+                <div class="sec-row">
+                    <span class="sec-label">Timestamp (Unix):</span> <span id="timestampText"></span>
+                </div>
+                <button type="button" class="copy-btn" id="copyProofBtn" onclick="copyProof()">Salin Sertifikat Integritas (JSON)</button>
+            </div>
+
+            <div id="rejectedContainer" style="display: none; margin-top: 8px; color: #fca5a5;">
+                <span class="sec-label" style="color: #fca5a5;">Status Sertifikat:</span> Ditolak (Citra terdeteksi manipulatif/sintetis)
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
+    let latestProofPayload = null;
+
+    // Deteksi otomatis protokol koneksi pada browser (HTTPS vs HTTP)
+    window.addEventListener("DOMContentLoaded", () => {
+        const badge = document.getElementById("protocolBadge");
+        const isHttps = window.location.protocol === "https:";
+        badge.textContent = isHttps
+            ? "🔒 HTTPS/TLS Encrypted • Zero-Retention"
+            : "⚠️ Local HTTP • Zero-Retention Active";
+    });
+
     function previewImage() {
         const input = document.getElementById("imageInput");
         const preview = document.getElementById("preview");
@@ -112,10 +257,11 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 preview.src = e.target.result;
-                preview.style.display = "inline-block";
+                preview.style.display = "block";
                 uploadText.style.display = "none";
                 submitBtn.disabled = false;
                 resultBox.style.display = "none";
+                latestProofPayload = null;
             };
             reader.readAsDataURL(input.files[0]);
         }
@@ -128,6 +274,14 @@
         const resultBox = document.getElementById("resultBox");
         const predictionText = document.getElementById("predictionText");
         const confidenceText = document.getElementById("confidenceText");
+
+        const privacyText = document.getElementById("privacyText");
+        const transportText = document.getElementById("transportText");
+        const integrityContainer = document.getElementById("integrityContainer");
+        const rejectedContainer = document.getElementById("rejectedContainer");
+        const sha256Text = document.getElementById("sha256Text");
+        const signatureText = document.getElementById("signatureText");
+        const timestampText = document.getElementById("timestampText");
 
         if (!input.files || !input.files[0]) return;
 
@@ -151,6 +305,32 @@
                 predictionText.textContent = data.prediction;
                 confidenceText.textContent = `Tingkat Keyakinan (Confidence): ${data.confidence}%`;
 
+                // Tampilkan metadata keamanan dari backend
+                if (data.security_metadata) {
+                    privacyText.textContent = data.security_metadata.privacy_policy;
+                    transportText.textContent = data.security_metadata.transport_security;
+
+                    if (data.security_metadata.integrity_proof) {
+                        const proof = data.security_metadata.integrity_proof;
+                        sha256Text.textContent = proof.sha256_checksum;
+                        signatureText.textContent = proof.digital_signature;
+                        timestampText.textContent = proof.timestamp_unix;
+
+                        latestProofPayload = {
+                            verification_status: data.prediction,
+                            confidence_percent: data.confidence,
+                            ...proof
+                        };
+
+                        integrityContainer.style.display = "block";
+                        rejectedContainer.style.display = "none";
+                    } else {
+                        latestProofPayload = null;
+                        integrityContainer.style.display = "none";
+                        rejectedContainer.style.display = "block";
+                    }
+                }
+
                 resultBox.className = "result-box " + (data.label === "Fake" ? "result-fake" : "result-real");
                 resultBox.style.display = "block";
             }
@@ -160,6 +340,18 @@
             loader.style.display = "none";
             submitBtn.disabled = false;
         }
+    }
+
+    function copyProof() {
+        if (!latestProofPayload) return;
+        const copyBtn = document.getElementById("copyProofBtn");
+        navigator.clipboard.writeText(JSON.stringify(latestProofPayload, null, 2)).then(() => {
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = "✓ Sertifikat JSON Tersalin!";
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        });
     }
 </script>
 
